@@ -144,6 +144,7 @@ $('#check-btn').onclick = async () => {
         ${(r.simplicity_custom_modules||[]).length ? `<dt>Custom modules</dt><dd>${esc(r.simplicity_custom_modules.join(', '))}</dd>`:''}
         ${(r.simplicity_custom_themes||[]).length ? `<dt>Custom theme</dt><dd>${esc(r.simplicity_custom_themes.join(', '))}</dd>`:''}
         ${(r.simplicity_features||[]).length ? `<dt>Other features</dt><dd>${esc(r.simplicity_features.join(', '))}</dd>`:''}
+        ${r.simplicity_details ?`<dt>Details</dt><dd>${esc(r.simplicity_details)}</dd>`:''}
       </dl>`;
     } else if (r.simplicity_error) {
       simplicityBlock = `<div class="err" style="margin-top:.75rem">Simplicity check error: ${esc(r.simplicity_error)}</div>`;

@@ -513,7 +513,7 @@ def _extract_custom_theme(html: str) -> str | None:
     different custom-theme paths (e.g. a theme in transition) — picking
     "first alphabetically" isn't meaningful, it just avoids flakiness."""
     matches = set(RE_THEME_CUSTOM_D67.findall(html)) | set(RE_THEME_CUSTOM_D8P.findall(html))
-    return sorted(matches)[0] if matches else None
+    return min(matches)[0] if matches else None
 
 
 def _extract_views(html: str) -> set[str]:
@@ -966,6 +966,8 @@ def check_simplicity(
 
 # ─── Reporting ──────────────────────────────────────────────────────────────────
 
+import pdb
+
 def format_simplicity_report(report: SimplicityReport, verbose: bool = False) -> str:
     if report.error:
         return f"Simplicity check error: {report.error}"
@@ -988,9 +990,12 @@ def format_simplicity_report(report: SimplicityReport, verbose: bool = False) ->
         lines.append(f"Taxonomy terms referenced: {report.taxonomy_term_count}")
     if report.features:
         lines.append(f"Other features: {', '.join(sorted(report.features))}")
+    # pdb.set_trace()
     if verbose and report.score_breakdown:
-        lines.append("Score breakdown:")
-        lines.extend(f"  -{pts:<3} {reason}" for reason, pts in report.score_breakdown)
+        lines.append("Score breakdown: detailed scores")
+        lines.extend(f" points {pts:<3}: reason {reason}" for reason, pts in report.score_breakdown)
+
+
     return "\n".join(lines)
 
 

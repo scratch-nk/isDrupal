@@ -36,6 +36,8 @@ echo "isDrupal web app -> http://127.0.0.1:${PORT}  (login password: ${ISDRUPAL_
 # ── Local dev server (single process, auto-threaded) ──────────────────────────
 # Fine for local testing. This is what runs by default.
 # exec python3 app.py
+# -- nk. Above works, but flash --debug reloads automatically when source file changes.
+flask --app app run --debug
 
 # ── Production alternative (uncomment the block below, comment out the line
 #    above) ──────────────────────────────────────────────────────────────────
@@ -46,4 +48,4 @@ echo "isDrupal web app -> http://127.0.0.1:${PORT}  (login password: ${ISDRUPAL_
 # processes do not. To scale past one worker, move the job store to Redis (see
 # isdrupal/security.py).
 #
-exec gunicorn --workers 1 --threads 8 --timeout 120 --bind "0.0.0.0:${PORT}" app:app
+# exec gunicorn --workers 1 --threads 8 --timeout 120 --bind "0.0.0.0:${PORT}" app:app

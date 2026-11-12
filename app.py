@@ -36,6 +36,7 @@ from flask import (
     session,
     url_for,
 )
+from isdrupal.small_site import format_simplicity_report
 from werkzeug.utils import secure_filename
 
 from isdrupal import DetectConfig, detect_drupal, format_result, make_session, run_batch
@@ -130,6 +131,7 @@ def _result_payload(result, drupal_only: bool) -> dict:
     }
     if result.simplicity is not None:
         report = result.simplicity
+
         payload.update({
             "simplicity_score": report.score,
             "simplicity_verdict": report.verdict,
@@ -140,7 +142,9 @@ def _result_payload(result, drupal_only: bool) -> dict:
             "simplicity_custom_themes": sorted(report.custom_themes),
             "simplicity_features": sorted(report.features),
             "simplicity_error": report.error,
+            "simplicity_details": format_simplicity_report(report, verbose=True)
         })
+
     return payload
 
 
