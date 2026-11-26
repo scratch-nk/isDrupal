@@ -138,6 +138,7 @@ $('#check-btn').onclick = async () => {
     let simplicityBlock = '';
     if (r.simplicity_score != null) {
       simplicityBlock = `<dl class="kv" style="margin-top:.85rem; padding-top:.75rem; border-top:1px solid var(--bd)">
+        <!--
         <dt>Migration simplicity</dt><dd>${esc(r.simplicity_verdict)} (${r.simplicity_score}/100)</dd>
         <dt>Pages (groups)</dt><dd>${r.simplicity_page_count} (${r.simplicity_raw_url_count} URLs discovered)</dd>
         <dt>Content types</dt><dd>${esc((r.simplicity_content_types||[]).join(', ')) || 'none detected'}</dd>
@@ -145,6 +146,9 @@ $('#check-btn').onclick = async () => {
         ${(r.simplicity_custom_themes||[]).length ? `<dt>Custom theme</dt><dd>${esc(r.simplicity_custom_themes.join(', '))}</dd>`:''}
         ${(r.simplicity_features||[]).length ? `<dt>Other features</dt><dd>${esc(r.simplicity_features.join(', '))}</dd>`:''}
         ${r.simplicity_details ?`<dt>Details</dt><dd>${esc(r.simplicity_details)}</dd>`:''}
+        -->
+        ${r.simplicity_details ? `<dt>Details</dt><br/><dd style="white-space:pre-wrap; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85rem">${esc(r.simplicity_details)}</dd>`:''}
+
       </dl>`;
     } else if (r.simplicity_error) {
       simplicityBlock = `<div class="err" style="margin-top:.75rem">Simplicity check error: ${esc(r.simplicity_error)}</div>`;
